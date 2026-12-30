@@ -114,6 +114,14 @@ button.plainb{background:none;border-radius:0;text-align:left;padding:0;min-heig
 .card.item>span:last-child{flex:1;min-width:0}
 .card.item.bought b{text-decoration:line-through;color:var(--mute)}
 .chart{width:100%;height:auto;margin:8px 0}
+.lab{display:block;margin:6px 0}
+.lab>span{color:var(--mute);font-size:13px}
+.lab .field{margin:2px 0 0;background:var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.grid2>p{grid-column:1/-1}
+.field.qty{min-height:40px;margin:6px 0 0;font-size:16px}
+.card>button[data-act]:disabled{opacity:.3}
+summary{padding:12px 4px;font-weight:600;min-height:44px}
 .seg{display:flex;gap:4px;background:var(--card);border-radius:14px;padding:4px;margin:4px 0 10px}
 .seg button{flex:1;min-height:40px;border-radius:11px}
 .field{display:block;width:100%;min-width:0;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:50px;padding:0 14px;margin:8px 0}
