@@ -200,3 +200,11 @@ nav button{font-size:11px}
 .card.pref select{width:auto;margin:0;max-width:150px}
 .totals-line{position:sticky;top:0;z-index:5}
 .totals-line small{display:block}
+.meal.supp{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.meal.supp em{font-style:normal;font-weight:700}
+.marks{display:flex;gap:6px;margin:8px 0}
+.marks span{flex:1;text-align:center;border-radius:10px;padding:5px 0;background:var(--line);font-size:11px;color:var(--mute)}
+.marks i{display:block;font-style:normal;font-size:15px;font-weight:800;color:#F4F5F7}
+.marks .took{background:var(--gold);color:var(--on)}
+.marks .took i{color:var(--on)}
+.marks .missed{box-shadow:inset 0 0 0 1.5px var(--gold)}
