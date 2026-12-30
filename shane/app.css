@@ -330,3 +330,6 @@ a.card{text-decoration:none;color:inherit}
 .exwrap.warm>.card{margin-bottom:8px}.exwrap.warm.open>.card{margin-bottom:0;border-radius:14px 14px 0 0}
 .warmitem{align-items:flex-start}.warmitem .box-check{margin-top:2px}.warmitem .name small{display:block}
 .warmitem a.watch{flex:none;min-width:44px;min-height:44px;display:grid;place-items:center;text-decoration:none;color:var(--gold)}
+.exwrap.warm>.card{border-color:var(--gold)}.exwrap.warm>.card b{color:var(--gold);text-transform:uppercase;letter-spacing:.04em}
+#warm{scroll-margin-top:12px}
+.warm a.card.pro{display:block;text-decoration:none;color:inherit;margin-bottom:8px}.warm a.card.pro b{display:block;text-transform:none;letter-spacing:0;color:var(--gold)}.warm a.card.pro small{display:block}
