@@ -114,6 +114,15 @@ button.plainb{background:none;border-radius:0;text-align:left;padding:0;min-heig
 .card.item>span:last-child{flex:1;min-width:0}
 .card.item.bought b{text-decoration:line-through;color:var(--mute)}
 .chart{width:100%;height:auto;margin:8px 0}
+#scanner{position:fixed;inset:0;z-index:10;background:var(--bg);padding:calc(env(safe-area-inset-top) + 10px) 18px calc(env(safe-area-inset-bottom) + 12px);overflow:auto}
+#scanner .view{position:relative;border-radius:18px;overflow:hidden;background:#000;height:46vh}
+#scanner video{width:100%;height:100%;object-fit:cover}
+#scanner .view i{position:absolute;left:10%;right:10%;top:30%;bottom:30%;border:3px solid var(--gold);border-radius:12px}
+#scanner .row .field{margin:0;flex:1}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grid4 .field.small{width:100%;min-height:44px}
+.box .field{background:var(--line)}
+a{color:var(--gold)}
 a.go,a.find{display:grid;place-items:center;text-decoration:none;font-weight:600;border-radius:14px}
 a.go{min-height:52px;background:var(--gold);color:var(--on)}
 a.find{flex:none;width:64px;background:var(--card);color:var(--gold)}
