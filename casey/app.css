@@ -192,3 +192,11 @@ nav button{font-size:11px}
 @media (max-width:360px){nav button{font-size:10px;padding-left:0;padding-right:0;letter-spacing:-.02em}}
 .totals{position:sticky;top:0;z-index:5}
 .panel .grid2{gap:8px}
+.choice small{display:block;color:var(--mute)}
+.choice p{margin:4px 0}
+.box>small{display:block}
+.card.pref{flex-wrap:nowrap}
+.card.pref>span{flex:1;min-width:0}
+.card.pref select{width:auto;margin:0;max-width:150px}
+.totals-line{position:sticky;top:0;z-index:5}
+.totals-line small{display:block}
