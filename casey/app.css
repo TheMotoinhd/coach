@@ -229,3 +229,17 @@ body.sheeted #rest{bottom:calc(env(safe-area-inset-bottom) + 12px)}
 a.plain{color:var(--gold)}
 button.star{flex:none;width:52px;padding:0;color:var(--gold);font-size:22px}
 #sheet .row .go{min-height:48px;margin:0}
+.read p{margin:10px 0 0}
+label.tape{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0}
+label.tape input{width:120px;flex:none}
+.rate{margin:10px 0}.rate>span{display:block;margin-bottom:6px}
+img.shot{display:block;width:100%;border-radius:12px;margin:10px 0;min-height:40px}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chips button{flex:none}
+#cnote{min-height:90px}
+.sets button.on{background:var(--gold);color:var(--on)}
+.read .line{display:flex;gap:12px;width:100%;min-height:44px;align-items:center;text-align:left;background:none;padding:0;border-radius:0}
+.read .line span{flex:none;width:74px}.read .line b{font-weight:600}
+.read p{margin:0 0 8px 86px}
+.card.fold i{margin-left:auto;font-style:normal;color:var(--mute)}
+.folded{margin:0 0 12px}
