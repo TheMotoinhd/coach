@@ -183,3 +183,12 @@ main{padding-left:12px;padding-right:12px}
 h2.title{text-transform:none;letter-spacing:0;color:inherit;font-size:22px;margin:4px 0}
 .box-check.later{display:block;width:52px}
 @media (max-width:360px){.week{gap:3px}.week button{padding-left:0;padding-right:0;min-width:0}}
+.totals{display:flex;gap:4px;text-align:center}
+.totals>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.totals b{font-size:19px}
+.totals em{font-style:normal;font-size:13px;font-weight:700}
+.totals small{color:var(--mute);font-size:11px}
+nav button{font-size:11px}
+@media (max-width:360px){nav button{font-size:10px;padding-left:0;padding-right:0;letter-spacing:-.02em}}
+.totals{position:sticky;top:0;z-index:5}
+.panel .grid2{gap:8px}
