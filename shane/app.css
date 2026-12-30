@@ -114,6 +114,11 @@ button.plainb{background:none;border-radius:0;text-align:left;padding:0;min-heig
 .card.item>span:last-child{flex:1;min-width:0}
 .card.item.bought b{text-decoration:line-through;color:var(--mute)}
 .chart{width:100%;height:auto;margin:8px 0}
+a.go,a.find{display:grid;place-items:center;text-decoration:none;font-weight:600;border-radius:14px}
+a.go{min-height:52px;background:var(--gold);color:var(--on)}
+a.find{flex:none;width:64px;background:var(--card);color:var(--gold)}
+.pair{display:flex;gap:8px;margin:8px 0}
+.pair>.card{margin:0;flex:1;min-width:0}
 .lab{display:block;margin:6px 0}
 .lab>span{color:var(--mute);font-size:13px}
 .lab .field{margin:2px 0 0;background:var(--line)}
