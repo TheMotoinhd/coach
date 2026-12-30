@@ -1,5 +1,6 @@
-:root{--bg:#0D0E11;--card:#181A1F;--line:#2A2D34;--mute:#9BA0AA;--gold:#F4C95D;--on:#1B1503}
-html.casey{--gold:#FF9B85;--on:#2A0D06}
+@font-face{font-family:Num;src:url(num.woff2) format("woff2");font-weight:600 800;font-display:swap}
+:root{color-scheme:dark;--bg:#000;--card:#101113;--line:#26282D;--mute:#A2A6AE;--gold:#D2A23F;--on:#120D00;--num:Num,"Avenir Next Condensed","Roboto Condensed",sans-serif;--r:8px}
+html.casey{--gold:#E4735A;--on:#180400}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:#F4F5F7;font:17px/1.35 -apple-system,system-ui,Inter,sans-serif;-webkit-text-size-adjust:100%}
 body{touch-action:manipulation}
@@ -245,3 +246,42 @@ img.shot{display:block;width:100%;border-radius:12px;margin:10px 0;min-height:40
 .folded{margin:0 0 12px}
 select.field{margin:6px 0}
 .chips button{min-height:44px}
+
+/* One look everywhere: black, graphite, thin lines, tight corners, condensed figures. The accent is for progress, the picked day and the one main button. */
+.box,.card,.card.home,button,.stats div,.sets button,.days span,.set,.set input,button.check,button.more,button.pill,.primary,#rest,input.field,select.field,textarea,.seg,.chips button,img.shot,.tick{border-radius:var(--r)}
+.box,.card{border:1px solid var(--line)}
+button{background:#17181B}
+button.on{background:var(--gold);color:var(--on)}
+.seg button.on,.chips button.on,.sets button.on,.mine button.on{background:#000;color:#fff;box-shadow:inset 0 0 0 1.5px var(--gold)}
+button.ring,.ring{background:transparent}
+h1,h2,.ring b,.dial .ring b,.stats b,#rest b,.week button,input.num,.set input,.primary,.card.hero b{font-family:var(--num);letter-spacing:.01em}
+h1{font-size:34px;font-weight:700;text-transform:uppercase}
+h2{font-size:15px;letter-spacing:1.2px}
+.primary{text-transform:uppercase;font-size:22px;letter-spacing:.04em}
+.week button{font-size:21px;background:none;border:1px solid var(--line)}
+.week button.on{background:var(--gold);border-color:var(--gold)}
+.week small{font-family:-apple-system,system-ui,Inter,sans-serif}
+.dial .ring b{font-size:clamp(20px,6.4vw,27px)}
+.stats b{font-size:26px}
+.days span.done{background:var(--gold)}
+.tools{display:flex;gap:8px;align-items:center}
+button.menu{min-width:44px;min-height:44px;padding:0;background:none;border:1px solid var(--line);color:var(--mute);font-weight:700}
+.card.hero{display:block;width:100%;background:var(--gold);color:var(--on);border-color:var(--gold);padding:12px 18px;min-height:76px;margin:14px 0 10px}
+.card.hero b{font-size:28px;line-height:1.1;text-transform:uppercase}
+.card.hero small{color:inherit;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.card.hero.going small{color:inherit}
+.card.hero.going{box-shadow:none}
+.card.hero.calm{background:var(--card);color:#fff;border-color:var(--line)}
+.rows .card.home{min-height:52px;margin:0;border-width:0 0 1px;border-radius:0;background:none;padding:6px 2px}
+.rows .card.home>span{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.rows .card.home b{font-size:17px}
+.rows .card.home small{font-size:15px;margin-left:auto}
+.rows .card.home i{font-size:20px}
+.card.home.going{box-shadow:none}
+.wide.build{margin-top:8px}
+h1+.sub,.top+.sub{margin-top:2px}
+@media (max-height:700px){main{padding-top:calc(env(safe-area-inset-top) + 4px);padding-bottom:calc(env(safe-area-inset-bottom) + 80px)}.card.hero{min-height:64px;margin:8px 0 4px;padding:8px 16px}.rows .card.home{min-height:46px}h1{font-size:28px;margin:0}button.dials{margin:4px -10px 0}}
+button.help{padding:0 12px;font-size:14px}
+ol{margin:4px 0;padding-left:20px}ol li{margin:6px 0}
+.folded .box{margin-top:0}
+.offer>button{background:none}
