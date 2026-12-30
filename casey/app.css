@@ -327,3 +327,6 @@ a.menu.mgo{display:inline-flex;align-items:center;text-decoration:none;color:var
 .box a.go,a.go{display:flex;justify-content:center;align-items:center;min-height:52px;text-decoration:none}
 a.card{text-decoration:none;color:inherit}
 .pick{-webkit-user-select:all;user-select:all;word-break:break-all}
+.exwrap.warm>.card{margin-bottom:8px}.exwrap.warm.open>.card{margin-bottom:0;border-radius:14px 14px 0 0}
+.warmitem{align-items:flex-start}.warmitem .box-check{margin-top:2px}.warmitem .name small{display:block}
+.warmitem a.watch{flex:none;min-width:44px;min-height:44px;display:grid;place-items:center;text-decoration:none;color:var(--gold)}
