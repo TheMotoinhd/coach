@@ -26,6 +26,14 @@ button:disabled{opacity:.35}
 .card.on small{color:inherit}
 .card>button{flex:none;min-width:44px;padding:0;background:var(--line)}
 .card>button.grow{flex:1}
+.card.home{min-height:104px;border-radius:20px;padding:16px 18px;gap:16px;margin:12px 0}
+.card.home svg{color:var(--gold)}
+.card.home>span{flex:1;min-width:0}
+.card.home b{font-size:23px}
+.card.home small{font-size:16px}
+.card.home i{font-style:normal;font-size:24px;color:var(--mute)}
+.card.home.going{box-shadow:inset 0 0 0 2px var(--gold)}
+.card.home.going small{color:var(--gold);font-weight:600}
 .lift{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center}
 .lift button{min-height:52px;padding:0;font-size:22px;background:var(--line);border-radius:50%;width:52px}
 .lift .val{text-align:center}
@@ -53,8 +61,8 @@ button:disabled{opacity:.35}
 .tick.done{background:var(--gold);border-color:var(--gold);color:var(--on)}
 ul{margin:6px 0;padding-left:20px}
 svg{flex:none}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;padding:6px 10px calc(env(safe-area-inset-bottom) + 6px);background:var(--bg);border-top:1px solid var(--line)}
-nav button{flex:1;max-width:150px;background:none;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;min-height:54px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:2px;padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);background:var(--bg);border-top:1px solid var(--line)}
+nav button{flex:1;min-width:0;max-width:104px;padding:0;background:none;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;min-height:54px}
 nav button.on{background:none;color:var(--gold)}
 nav:empty{display:none}
 #rest{position:fixed;left:18px;right:18px;max-width:484px;margin:0 auto;bottom:calc(env(safe-area-inset-bottom) + 76px);background:var(--gold);color:var(--on);border-radius:16px;padding:8px 8px 8px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:600;box-shadow:0 6px 20px #000a}
