@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Spotify</title>
+<style>body{margin:0;background:#000;color:#fff;font:17px -apple-system,system-ui,sans-serif;text-align:center;padding:60px 24px}button{display:block;width:100%;min-height:52px;margin:24px 0;border:0;border-radius:14px;background:#D2A23F;color:#000;font:700 18px -apple-system,system-ui,sans-serif}</style>
+</head>
+<body>
+<div id="say">One moment…</div>
+<script>
+// Spotify sends people here after they sign in. It hands the one-time code back to the app it came from.
+const q = new URLSearchParams(location.search), code = q.get("code") || "", who = String(q.get("state") || "").split(".")[0], state = q.get("state");
+history.replaceState(null, "", location.pathname);
+const say = document.getElementById("say"), ok = /^[A-Za-z0-9_-]+$/.test(code), app = who === "shane" || who === "casey" ? who : null;
+let mine = null; try { mine = JSON.parse(localStorage.getItem("coach-" + app + "-spotify-try") || "null"); } catch (e) {}
+if (app && mine && mine.state === state) location.replace("../" + app + "/#spotify" + (ok ? "=" + code : ""));
+else if (ok) {
+  say.innerHTML = "<p>Almost done. Copy this code, go back to your coach app, open Music, tap <b>Signed in but it didn't come back?</b> and paste it.</p><button>Copy code</button>";
+  say.querySelector("button").addEventListener("click", e => navigator.clipboard.writeText(code).then(() => (e.target.textContent = "Copied ✓")));
+} else say.textContent = "Spotify wasn't connected. Go back to your app and try again.";
+</script>
+</body>
+</html>
