@@ -48,3 +48,6 @@ label.file input{display:none}
 nav:empty{display:none}
 .lock{text-align:center;margin-top:18vh}
 .lock input{max-width:220px;display:block;margin:12px auto 18px;letter-spacing:8px}
+.field{display:block;width:100%;min-width:0;font:inherit;font-size:17px;color:#fff;background:var(--well);border:0;border-radius:14px;min-height:48px;padding:0 14px;margin:8px 0}
+.field.small{flex:1;margin:0;padding:0 4px;text-align:center;font-size:16px}
+.card>button{flex:none;min-width:44px;padding:0}
