@@ -26,7 +26,7 @@ button:disabled{opacity:.35}
 .card.on small{color:inherit}
 .card>button{flex:none;min-width:44px;padding:0;background:var(--line)}
 .card>button.grow{flex:1}
-.card.home{min-height:82px;border-radius:20px;padding:12px 18px;gap:16px;margin:10px 0}
+.card.home{min-height:72px;border-radius:20px;padding:8px 18px;gap:16px;margin:8px 0}
 .card.home svg{color:var(--gold)}
 .card.home>span{flex:1;min-width:0}
 .card.home b{font-size:20px}
@@ -93,12 +93,14 @@ ul.plain li span:last-child{color:var(--mute);white-space:nowrap}
 .ring>span{position:relative;text-align:center;line-height:1.1}
 .ring b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
 .ring small{display:block;color:var(--mute);font-size:12px}
-button.dials{display:flex;width:100%;justify-content:space-between;align-items:flex-start;background:none;padding:0;margin:10px 0 4px;font-weight:400}
-.dial{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px}
-.dial .ring b{font-size:17px;font-weight:700}
-.dial small{color:var(--mute);font-size:12px;white-space:nowrap}
-.dial em{font-style:normal;font-size:13px;font-weight:600}
-.dial strong{font-size:11px;white-space:nowrap}
+button.dials{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:10px 12px;justify-items:center;background:none;padding:0;margin:8px 0 4px;font-weight:400}
+.dial{min-width:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:2px}
+.dial .ring{width:100%!important;max-width:148px;height:auto!important;aspect-ratio:1}
+.dial .ring>svg{width:100%;height:100%}
+.dial .ring b{font-size:28px;font-weight:800;line-height:1.1}
+.dial .ring small{color:var(--mute);font-size:14px}
+.dial .ring strong{font-size:14px;margin-top:3px;white-space:nowrap}
+.dial em{font-style:normal;font-size:15px;font-weight:700}
 .dial.over .ring{border-radius:50%;box-shadow:0 0 0 2px #F4F5F7}
 .sum{display:flex;align-items:center;gap:14px;padding:10px 12px}
 .sum .ring b{font-size:24px}
@@ -162,16 +164,11 @@ button.box-check{flex:none;width:52px;min-height:52px;padding:0;background:none;
 .meal small{display:block;color:var(--mute);font-size:13px;font-weight:400}
 body.onfood #rest{position:absolute;top:calc(env(safe-area-inset-top) + 8px);bottom:auto}
 body.onfood.timing main{padding-top:calc(env(safe-area-inset-top) + 86px);padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
-.dial{overflow-wrap:anywhere}
-.dial .ring{width:100%!important;max-width:76px;height:auto!important;aspect-ratio:1}
-.dial .ring>svg{width:100%;height:100%}
-.dial strong{white-space:normal;text-align:center}
 @media (max-width:360px){
 main{padding-left:12px;padding-right:12px}
-button.dials{gap:6px}
-.dial .ring b{font-size:14px}
-.dial small{font-size:11px}
-.dial strong{font-size:10px}
+.dial .ring{max-width:128px}
+.dial .ring b{font-size:23px}
+.dial .ring small,.dial .ring strong{font-size:12px}
 #rest{gap:4px;padding:6px}
 #rest span{font-size:12px;padding-left:2px}
 #rest b{font-size:24px;min-width:60px}
