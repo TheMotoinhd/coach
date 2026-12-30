@@ -296,3 +296,4 @@ ol{margin:4px 0;padding-left:20px}ol li{margin:6px 0}
 .mealscreen .panel{border:0;padding:0}
 .mealscreen .item-row{flex-wrap:wrap;justify-content:flex-end}
 .mealscreen .item-row .grow{flex:1 0 100%}
+.meal.plan.checkable{padding-left:6px}
