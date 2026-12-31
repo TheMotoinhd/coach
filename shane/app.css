@@ -333,3 +333,4 @@ a.card{text-decoration:none;color:inherit}
 .exwrap.warm>.card{border-color:var(--gold)}.exwrap.warm>.card b{color:var(--gold);text-transform:uppercase;letter-spacing:.04em}
 #warm{scroll-margin-top:12px}
 .warm a.card.pro{display:block;text-decoration:none;color:inherit;margin-bottom:8px}.warm a.card.pro b{display:block;text-transform:none;letter-spacing:0;color:var(--gold)}.warm a.card.pro small{display:block}
+.warmrun{text-align:center;padding:4px 0 8px}.warmrun h3{margin:4px 0;font-size:22px}.wleft{font-size:60px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--gold);margin:6px 0 10px}
