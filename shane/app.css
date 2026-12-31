@@ -334,3 +334,17 @@ a.card{text-decoration:none;color:inherit}
 #warm{scroll-margin-top:12px}
 .warm a.card.pro{display:block;text-decoration:none;color:inherit;margin-bottom:8px}.warm a.card.pro b{display:block;text-transform:none;letter-spacing:0;color:var(--gold)}.warm a.card.pro small{display:block}
 .warmrun{text-align:center;padding:4px 0 8px}.warmrun h3{margin:4px 0;font-size:22px}.wleft{font-size:60px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--gold);margin:6px 0 10px}
+
+/* The workout screen: everything for one exercise, five sets included, fits above the rest timer. */
+.steps{display:flex;gap:6px;margin:6px 0}.steps button{flex:1;min-width:0;min-height:36px;padding:0;border-radius:10px;background:var(--card);color:var(--mute);box-shadow:none}
+.steps button.full{color:var(--gold)}.steps button.on{color:#fff;box-shadow:inset 0 0 0 2px var(--gold)}
+.gonote{margin:0 0 4px;font-size:14px}.goex{margin:0}
+.gohead{display:flex;gap:10px;align-items:center}.gohead h1{font-size:21px;line-height:1.15;margin:0;flex:1}
+.count{display:flex;gap:12px;align-items:center;margin:4px 0;color:var(--mute)}.count b{font-size:21px;color:#fff}.count b.gold{color:var(--gold)}
+.pips{display:flex;gap:4px;flex:1}.pips i{flex:1;height:8px;border-radius:4px;background:var(--line)}.pips i.on{background:var(--gold)}
+.goex .setrows p{margin:0;font-size:14px}.goex .setrows .ask p{font-size:16px;margin:4px 0}
+.goex .set{grid-template-columns:30px 1fr 78px 68px 52px;margin:3px 0;padding:2px}.goex .set.head{margin:2px 0 0;padding-top:2px}
+.goex .set input{height:46px;font-size:22px}.goex .set button.check{min-width:48px;min-height:46px;height:46px}
+.gonav{margin-top:10px}
+.gonav{display:flex;gap:8px}.gonav button{flex:1}
+@media (max-height:700px){.goex .set{margin:2px 0;padding:1px}.goex .set input,.goex .set button.check{height:42px;min-height:42px}.steps button{min-height:32px}.gohead .pic{width:40px;height:40px;min-height:40px}}
