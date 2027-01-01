@@ -505,3 +505,6 @@ textarea.area[data-s5]{font:16px/1.5 -apple-system,system-ui,Inter,sans-serif;co
 #main:has([data-act=chome]) .who [data-act=cleave]{display:none}
 .who{min-height:46px;margin-top:8px}.who b{margin-left:auto}
 #b7text{height:170px;min-height:170px}#main .row .link[data-act=b7day]{white-space:nowrap;flex:none}
+/* Step 8: easier to hit */
+#main p>a.gold[target=_blank]{display:inline-block;padding:11px 0}#main button.link{min-width:44px}.top button{min-width:44px}
+.helppic{display:block;width:100%;max-width:300px;margin:0 auto 12px;border-radius:16px;border:1px solid var(--line)}
