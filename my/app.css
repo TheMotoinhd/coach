@@ -487,3 +487,11 @@ h2{color:#C9CDD3}
 .hm button.hline{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:0 14px;border-radius:14px;background:#2A2417;color:#F4F5F7}
 /* Taller phones: use the room. */
 @media (min-height:800px){.hm{gap:16px}.home1{margin-bottom:4px}.hm button.fuel{padding-top:22px;padding-bottom:22px}.fuel .ring,.fuel .ring>svg{width:150px!important;height:150px!important}.fuel .ring b{font-size:40px}.macs{gap:22px}.hm button.lift{min-height:116px}.lift b{font-size:27px}.line{min-height:84px}.hm button.wk{padding:18px 0 20px}.dots{margin-top:14px}.hm .tiles button{min-height:96px}.tiles svg{width:28px;height:28px}}
+.tworow{justify-content:space-between;margin:4px 0}.tworow button{flex:1;text-align:center}
+/* Simple view: the everyday things, bigger. Nothing is removed, only put away. */
+body.simple{font-size:19px}
+body.simple .hm .wk,body.simple .hm .tiles,body.simple .hm .spark,body.simple .planrow,body.simple #main [data-act=tools],body.simple #main [data-act=bopen],body.simple #main [data-kind=newplan],body.simple #main [data-kind=food],body.simple #main .planned,body.simple [data-id=readtape],body.simple [data-id=readstrength],body.simple [data-id=tape],body.simple [data-id=strength],body.simple [data-id=past]{display:none}
+body.simple .txt b,body.simple .meal b{font-size:19px}
+body.simple .hm button.lift{min-height:104px}
+body.simple button{font-size:18px}
+body.simple nav button{font-size:12px}
