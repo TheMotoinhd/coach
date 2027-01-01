@@ -1,5 +1,5 @@
 @font-face{font-family:Num;src:url(num.woff2) format("woff2");font-weight:600 800;font-display:swap}
-:root{color-scheme:dark;--bg:#000;--card:#101113;--line:#26282D;--mute:#A2A6AE;--gold:#D2A23F;--on:#120D00;--num:Num,"Avenir Next Condensed","Roboto Condensed",sans-serif;--r:8px}
+:root{color-scheme:dark;--bg:#000;--card:#101113;--line:#26282D;--mute:#B9BDC5;--gold:#D2A23F;--on:#120D00;--num:Num,"Avenir Next Condensed","Roboto Condensed",sans-serif;--r:8px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:#F4F5F7;font:17px/1.35 -apple-system,system-ui,Inter,sans-serif;-webkit-text-size-adjust:100%}
 body{touch-action:manipulation}
@@ -7,7 +7,7 @@ main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px)
 h1{font-size:28px;line-height:1.15;letter-spacing:-.4px;margin:2px 0 8px}
 h2{font-size:13px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--mute);margin:24px 0 8px}
 p{margin:8px 0}
-.sub{color:var(--mute);font-size:15px}
+.sub{color:var(--mute);font-size:16px}
 .gold{color:var(--gold)}
 button{font:inherit;color:inherit;background:var(--card);border:0;border-radius:14px;min-height:48px;padding:0 16px;font-weight:600}
 button.on{background:var(--gold);color:var(--on)}
@@ -22,7 +22,7 @@ button:disabled{opacity:.35}
 .card{display:flex;width:100%;align-items:center;gap:12px;text-align:left;background:var(--card);border-radius:14px;padding:12px 16px;margin:8px 0;min-height:64px}
 .card>span:first-child:not(.tick){flex:1;min-width:0}
 .card b{display:block;font-weight:600}
-.card small{display:block;color:var(--mute);font-size:14px;font-weight:400}
+.card small{display:block;color:var(--mute);font-size:15px;font-weight:400}
 .card.on small{color:inherit}
 .card>button{flex:none;min-width:44px;padding:0;background:var(--line)}
 .card>button.grow{flex:1}
@@ -81,7 +81,7 @@ button.check{min-height:44px;padding:0;background:var(--line);color:var(--mute);
 .stats{display:flex;gap:8px;margin:10px 0}
 .stats div{flex:1;background:var(--card);border-radius:14px;padding:10px 4px;text-align:center}
 .stats b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
-.stats small{color:var(--mute);font-size:12px}
+.stats small{color:var(--mute);font-size:13px}
 button.pill{min-height:38px;border-radius:19px;padding:0 18px}
 .hero h3{font-size:22px;margin:2px 0 6px}
 .hero p{margin:0}
@@ -165,7 +165,7 @@ button.box-check{flex:none;width:52px;min-height:52px;padding:0;background:none;
 .meal.on .box-check i{background:var(--gold);border-color:var(--gold);color:var(--on)}
 .meal button.name{flex:1;min-width:0;background:none;text-align:left;padding:2px 4px;border-radius:0;min-height:48px}
 .meal b{display:block;font-weight:600}
-.meal small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.meal small{display:block;color:var(--mute);font-size:15px;font-weight:400}
 body.onfood #rest{position:absolute;top:calc(env(safe-area-inset-top) + 8px);bottom:auto}
 body.onfood.timing main{padding-top:calc(env(safe-area-inset-top) + 86px);padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 @media (max-width:360px){
@@ -187,7 +187,7 @@ h2.title{text-transform:none;letter-spacing:0;color:inherit;font-size:22px;margi
 .totals>div{flex:1;min-width:0;display:flex;flex-direction:column}
 .totals b{font-size:19px}
 .totals em{font-style:normal;font-size:13px;font-weight:700}
-.totals small{color:var(--mute);font-size:11px}
+.totals small{color:var(--mute);font-size:13px}
 nav button{font-size:11px}
 @media (max-width:360px){nav button{font-size:10px;padding-left:0;padding-right:0;letter-spacing:-.02em}}
 .totals{position:sticky;top:0;z-index:5}
@@ -319,7 +319,7 @@ a.menu.mgo{display:inline-flex;align-items:center;text-decoration:none;color:var
 .box .pair a.card{text-decoration:none;color:inherit;display:block}
 .nowtop{display:flex;gap:12px;align-items:center;text-align:left}
 .nowtop img{border-radius:8px;flex:none}
-.nowtop span{flex:1;min-width:0}.nowtop b,.nowtop small{display:block}.nowtop small{color:var(--mute);font-size:13px}
+.nowtop span{flex:1;min-width:0}.nowtop b,.nowtop small{display:block}.nowtop small{color:var(--mute);font-size:15px}
 .nowtop .heart{background:none;font-size:26px;min-width:44px;min-height:44px;padding:0;color:var(--gold)}
 .ctl{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;margin-top:10px}.ctl button{min-height:56px;font-size:20px}
 .spfind{display:flex;gap:8px;align-items:center;margin:10px 0}.spfind .field{flex:1;min-width:0;margin:0}.spfind button{flex:none;min-height:48px;padding:0 14px}
