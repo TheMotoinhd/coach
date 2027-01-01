@@ -348,3 +348,4 @@ a.card{text-decoration:none;color:inherit}
 .gonav{margin-top:10px}
 .gonav{display:flex;gap:8px}.gonav button{flex:1}
 @media (max-height:700px){.goex .set{margin:2px 0;padding:1px}.goex .set input,.goex .set button.check{height:42px;min-height:42px}.steps button{min-height:32px}.gohead .pic{width:40px;height:40px;min-height:40px}}
+.planned{margin:-4px 0 10px;font-size:14px}
