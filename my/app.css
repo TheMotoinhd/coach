@@ -504,3 +504,4 @@ textarea.area[data-s5]{font:16px/1.5 -apple-system,system-ui,Inter,sans-serif;co
 .card.home .marksrow i.bad{background:var(--gold);color:var(--on)}
 #main:has([data-act=chome]) .who [data-act=cleave]{display:none}
 .who{min-height:46px;margin-top:8px}.who b{margin-left:auto}
+#b7text{height:170px;min-height:170px}#main .row .link[data-act=b7day]{white-space:nowrap;flex:none}
