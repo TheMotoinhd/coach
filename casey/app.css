@@ -509,3 +509,8 @@ textarea.area[data-s5]{font:16px/1.5 -apple-system,system-ui,Inter,sans-serif;co
 /* Step 8: easier to hit */
 #main p>a.gold[target=_blank]{display:inline-block;padding:11px 0}#main button.link{min-width:44px}.top button{min-width:44px}
 .helppic{display:block;width:100%;max-width:300px;margin:0 auto 12px;border-radius:16px;border:1px solid var(--line)}
+/* Step 6: messages and the whiteboard */
+.msg{margin:8px 0;padding:10px 12px;border-radius:14px;background:#141416;max-width:88%}.msg.mine{margin-left:auto;background:#1d1a12}.msg p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}.msg audio,.msg video{width:100%}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.nums b{display:block;font-size:22px}.nums small{opacity:.75}
+#s6text,#s6all{min-height:84px;height:auto}
+.linkbox{overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;font-size:14px}
