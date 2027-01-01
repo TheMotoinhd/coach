@@ -15,7 +15,7 @@
 // Spotify sends people here after they sign in. It hands the one-time code back to the app it came from.
 const q = new URLSearchParams(location.search), code = q.get("code") || "", who = String(q.get("state") || "").split(".")[0], state = q.get("state");
 history.replaceState(null, "", location.pathname);
-const say = document.getElementById("say"), ok = /^[A-Za-z0-9_-]+$/.test(code), app = who === "shane" || who === "casey" ? who : null;
+const say = document.getElementById("say"), ok = /^[A-Za-z0-9_-]+$/.test(code), app = who === "shane" || who === "casey" || who === "my" ? who : null;
 let mine = null; try { mine = JSON.parse(localStorage.getItem("coach-" + app + "-spotify-try") || "null"); } catch (e) {}
 if (app && mine && mine.state === state) location.replace("../" + app + "/#spotify" + (ok ? "=" + code : ""));
 else if (ok) {
