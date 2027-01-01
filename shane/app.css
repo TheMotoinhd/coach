@@ -351,3 +351,5 @@ a.card{text-decoration:none;color:inherit}
 .planned{margin:-4px 0 10px;font-size:14px}
 .planrow{display:flex;gap:8px;margin:0 0 10px}.planrow button{flex:1}
 .totals.running{position:sticky;top:env(safe-area-inset-top);z-index:3;background:var(--card)}
+
+.xans{font-size:24px;line-height:1.35}
