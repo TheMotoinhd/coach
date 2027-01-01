@@ -208,6 +208,7 @@ nav button{font-size:11px}
 .marks .took{background:var(--gold);color:var(--on)}
 .marks .took i{color:var(--on)}
 .marks .missed{box-shadow:inset 0 0 0 1.5px var(--gold)}
+button.corner{min-height:40px;min-width:40px;padding:0;background:none;color:var(--mute);display:grid;place-items:center;opacity:.6}
 textarea.area{width:100%;min-height:50vh;padding:12px 14px;line-height:1.5}
 span.name{flex:1;min-width:0;padding:2px 4px}
 button.pic{flex:none;width:58px;height:58px;min-height:58px;padding:0;background:var(--line);color:var(--gold);display:grid;place-items:center;overflow:hidden}
@@ -302,8 +303,18 @@ ol{margin:4px 0;padding-left:20px}ol li{margin:6px 0}
 .exwrap .ex{margin-top:0;border-radius:0 0 14px 14px}
 .exwrap.open .exrow{margin-bottom:0}
 
+.xrow{margin:8px 0}
+.xrow>.card{margin:0}
+.xrow.open>.card{border-radius:14px 14px 0 0}
+.xbig{font-size:28px!important;text-align:center;min-height:60px}
 .chips button.on{box-shadow:inset 0 0 0 1.5px var(--gold)}
 [data-act=xrow]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.xrow.paused>.card{opacity:.55}
+.xrow .look .wide{margin:6px 0}
+.chips.xfreq{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.chips.xfreq button{padding:0 2px}
+.chips.xfreq button:nth-child(-n+2){grid-column:span 3}
+.look.xmenu{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;padding-top:6px}
 a.menu.mgo{display:inline-flex;align-items:center;text-decoration:none;color:var(--gold);font-weight:700;min-height:44px;padding:0 12px}
 .box .pair a.card{text-decoration:none;color:inherit;display:block}
 .nowtop{display:flex;gap:12px;align-items:center;text-align:left}
