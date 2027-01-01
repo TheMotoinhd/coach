@@ -70,6 +70,7 @@ function form() {
       for (const [date, data] of [[day(0), t], [day(-1), y]]) if (Object.keys(data).length) me.queue[date] = { ...me.queue[date], ...data };
       save(); await flush();
     } }, 'Send to coach'),
+    el('button', { onclick: () => navigator.clipboard.writeText(location.origin + location.pathname + '#' + new URLSearchParams({ u: me.u, k: me.k })).then(() => say('Copied. Keep it private.')) }, 'Copy my private link'),
     el('button', { onclick: async () => { try { info = await api('stop'); me.queue = {}; save(); say('Sharing is off.'); consent(); } catch { say('Could not reach your coach. Try again.'); } } }, 'Stop sharing'),
     el('button', { onclick: async (e) => {
       if (e.target.dataset.sure !== '1') { e.target.dataset.sure = '1'; e.target.textContent = 'Tap again to delete everything'; return; }
