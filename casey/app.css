@@ -496,3 +496,12 @@ body.simple .txt b,body.simple .meal b{font-size:19px}
 body.simple .hm button.lift{min-height:104px}
 body.simple button{font-size:18px}
 body.simple nav button{font-size:12px}
+textarea.area[data-s5]{font:16px/1.5 -apple-system,system-ui,Inter,sans-serif;color:#F4F5F7;min-height:240px}
+/* Client list: marks you can read in a second. */
+.marksrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.card.home .marksrow i{font-style:normal;font-size:12px;font-weight:700;border-radius:10px;padding:3px 8px;background:#262A31;color:#8A9099}
+.card.home .marksrow i.ok{color:#F4F5F7;box-shadow:inset 0 0 0 1px #3A3F48}
+.card.home .marksrow i.ok::before{content:"✓ ";color:var(--gold)}
+.card.home .marksrow i.bad{background:var(--gold);color:var(--on)}
+#main:has([data-act=chome]) .who [data-act=cleave]{display:none}
+.who{min-height:46px;margin-top:8px}.who b{margin-left:auto}
