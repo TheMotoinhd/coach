@@ -38,6 +38,7 @@ function shell() {
           name.value = ''; say(''); refresh();
         } catch { say('Could not add the client.'); }
       } }, 'Make their link'), link),
+    ringKeys(),
     el('button', { onclick: refresh }, 'Refresh'),
     el('button', { onclick: () => { localStorage.removeItem(STORE); me = null; connect(); } }, 'Disconnect'));
   refresh();
@@ -62,7 +63,7 @@ function card(c) {
   return el('div', { class: 'card', 'data-name': c.name }, el('h2', {}, c.name), flags.map(f => el('span', { class: 'flag' }, f)),
     el('div', { class: 'nums' }, num('lb today', t.weight), num('change', change == null ? null : (change > 0 ? '+' : '') + change),
       num('blood pressure', t.bp_sys && t.bp_dia ? `${t.bp_sys}/${t.bp_dia}` : null), num('glucose', t.glucose),
-      num('sleep 1-5', t.sleep_quality), num('hours slept', t.sleep_hours), num('resting HR', t.resting_hr), num('steps yesterday', y.steps)),
+      num('sleep 1-5', t.sleep_quality), num('hours slept', t.sleep_hours), num('resting HR', t.resting_hr), num('sleep score', t.sleep_score), num('recovery', t.recovery), num('steps yesterday', y.steps)),
     line('Yesterday\'s workout', y.workout), line('Overload', y.overload), line('Yesterday\'s meals', y.meals),
     el('div', { class: 'nums' }, num('workout 1-5', y.workout_quality), num('digestion 1-5', y.digestion)),
     (c.notes.length || (c.active && c.sharing)) ? el('h3', {}, 'Messages') : null, noteList(c.notes.slice(-6), 'coach', api),
@@ -77,6 +78,16 @@ function writeTo(c) {
     if (!box.value.trim()) return;
     try { await api('note', { id: c.id, text: box.value }); box.value = ''; say('Sent.'); refresh(); } catch { say('Not sent.'); }
   } }, 'Send to ' + c.name)];
+}
+function ringKeys() {
+  const who = el('select', { 'aria-label': 'Maker' }, el('option', { value: 'oura' }, 'Oura'), el('option', { value: 'whoop' }, 'Whoop'));
+  const id = el('input', { placeholder: 'Client ID', 'aria-label': 'Client ID', autocomplete: 'off' });
+  const secret = el('input', { placeholder: 'Client secret', 'aria-label': 'Client secret', type: 'password', autocomplete: 'off' });
+  return el('div', { class: 'card' }, el('h2', {}, 'Ring and band keys'), el('p', { class: 'muted' }, 'Redirect address to give them:'), el('code', {}, me.u), who, id, secret,
+    el('button', { onclick: async () => {
+      try { await api('ringsetup', { provider: who.value, clientId: id.value, secret: secret.value, redirect: me.u }); id.value = secret.value = ''; say('Saved.'); }
+      catch { say('Not saved. Check both keys.'); }
+    } }, 'Save keys'));
 }
 /* Do not redraw over a message being typed or a delete being confirmed. */
 const inUse = () => document.querySelector('[data-sure="1"]') || [...document.querySelectorAll('#board textarea')].some(t => t.value);

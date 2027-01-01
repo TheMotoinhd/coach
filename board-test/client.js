@@ -18,7 +18,7 @@ async function start() {
   try { info = await api('join'); }
   catch (e) { return show(el('div', { class: 'card' }, e.message === 'access is off' ? 'Your coach has turned your access off.' : e.refused ? 'This link no longer works. Ask your coach for a new one.' : 'Could not reach your coach. Open this again when you are online.'), forget()); }
   if (!info.sharing) return consent();
-  form(); flush(); notes();
+  form(); flush(); notes(); rings();
 }
 function askLink() {
   const box = el('input', { id: 'link', placeholder: 'Paste the link from your coach' });
@@ -35,7 +35,7 @@ function consent() {
     el('label', {}, ok, 'I agree to share this'),
     el('button', { class: 'go', onclick: async () => {
       if (!ok.checked) return say('Tick the box first.');
-      try { info = await api('consent', { agree: true }); say(''); form(); notes(); } catch (e) { say('Could not connect. Try again.'); }
+      try { info = await api('consent', { agree: true }); say(''); form(); notes(); rings(); } catch (e) { say('Could not connect. Try again.'); }
     } }, 'Start sharing')), forget());
 }
 const input = (id, label, attrs) => el('div', {}, el('label', { for: id }, label), el('input', { id, inputmode: 'decimal', ...attrs }));
@@ -55,6 +55,7 @@ function form() {
         try { drawNotes((await api('reply', { text })).notes); $('#reply').value = ''; say(''); }
         catch { say('Message not sent. Try again when you are online.'); }
       } }, 'Send message'), talkButtons(api, {}, notes), alertButton(api)),
+    el('div', { id: 'rings' }),
     el('div', { class: 'card' }, el('h2', {}, 'This morning'),
       input('weight', 'Weight (lb)'),
       info.bp && el('div', { class: 'row' }, input('bp_sys', 'Blood pressure, top'), input('bp_dia', 'Bottom')),
@@ -74,6 +75,18 @@ function form() {
       if (e.target.dataset.sure !== '1') { e.target.dataset.sure = '1'; e.target.textContent = 'Tap again to delete everything'; return; }
       try { info = await api('erase'); me.queue = {}; save(); say('Your data was deleted.'); consent(); } catch { say('Could not reach your coach. Try again.'); }
     } }, 'Delete my data'));
+}
+/* Ring or band: only shows makers the coach has set up. */
+async function rings() {
+  if (!me || !info?.sharing || !$('#rings')) return;
+  let list; try { list = (await api('rings')).rings; } catch { return; }
+  const name = { oura: 'Oura', whoop: 'Whoop' };
+  $('#rings').replaceChildren(...(list.length ? [el('div', { class: 'card' }, el('h2', {}, 'Ring or band'), list.map(r => r.connected
+    ? el('button', { onclick: async () => { await api('ringoff', { provider: r.provider }); rings(); } }, 'Disconnect ' + name[r.provider])
+    : el('button', { onclick: async e => {
+        const { url } = await api('ringlink', { provider: r.provider });     // a real link, so iPhone lets it open
+        e.target.replaceWith(el('a', { href: url, target: '_blank', rel: 'noopener', style: 'display:inline-block;color:#c9a45c;padding:12px 0' }, `Continue to ${name[r.provider]}`));
+      } }, 'Connect ' + name[r.provider])))] : []));
 }
 function drawNotes(list) {
   if ($('#notes') && list.length) $('#notes').replaceChildren(...noteList(list, 'client', api));
@@ -99,5 +112,5 @@ async function flush() {
   } finally { busy = false; }
 }
 addEventListener('online', flush);
-addEventListener('visibilitychange', () => { if (!document.hidden) { flush(); notes(); } });
+addEventListener('visibilitychange', () => { if (!document.hidden) { flush(); notes(); rings(); } });
 start();
