@@ -20,10 +20,10 @@ async function call(server, body) {
   if (!j.ok) throw Object.assign(new Error(j.error), { refused: true });
   return j;
 }
-function noteList(notes, mine) {
+function noteList(notes, mine, api) {
   return notes.map(n => el('p', { class: 'text note' + (n.from === mine ? ' mine' : '') },
     el('span', { class: 'muted' }, (n.from === mine ? 'You' : n.from === 'coach' ? 'Coach' : 'Client') + ', ' +
-      new Date(n.at).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })), '\n' + n.text.trim()));
+      new Date(n.at).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })), '\n' + n.text.trim(), n.media && api ? el('br') : null, n.media && api ? playButton(api, n.media) : null));
 }
 function day(offset) {
   const d = new Date(); d.setDate(d.getDate() + offset);

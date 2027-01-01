@@ -16,7 +16,7 @@ async function start() {
   if (fresh && (!me || me.k !== fresh.k)) { me = fresh; save(); }
   if (!me) return askLink();
   try { info = await api('join'); }
-  catch (e) { return show(el('div', { class: 'card' }, e.refused ? 'This link is turned off. Ask your coach for a new one.' : 'Could not reach your coach. Open this again when you are online.'), forget()); }
+  catch (e) { return show(el('div', { class: 'card' }, e.message === 'access is off' ? 'Your coach has turned your access off.' : e.refused ? 'This link no longer works. Ask your coach for a new one.' : 'Could not reach your coach. Open this again when you are online.'), forget()); }
   if (!info.sharing) return consent();
   form(); flush(); notes();
 }
@@ -54,7 +54,7 @@ function form() {
         if (!text) return;
         try { drawNotes((await api('reply', { text })).notes); $('#reply').value = ''; say(''); }
         catch { say('Message not sent. Try again when you are online.'); }
-      } }, 'Send message')),
+      } }, 'Send message'), talkButtons(api, {}, notes), alertButton(api)),
     el('div', { class: 'card' }, el('h2', {}, 'This morning'),
       input('weight', 'Weight (lb)'),
       info.bp && el('div', { class: 'row' }, input('bp_sys', 'Blood pressure, top'), input('bp_dia', 'Bottom')),
@@ -76,7 +76,7 @@ function form() {
     } }, 'Delete my data'));
 }
 function drawNotes(list) {
-  if ($('#notes') && list.length) $('#notes').replaceChildren(...noteList(list, 'client'));
+  if ($('#notes') && list.length) $('#notes').replaceChildren(...noteList(list, 'client', api));
 }
 /* Messages are read from the coach's sheet each time the page is opened or comes back. */
 async function notes() {

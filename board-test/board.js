@@ -19,7 +19,12 @@ function shell() {
   const name = el('input', { id: 'newname', placeholder: 'Client name' });
   const bp = el('input', { type: 'checkbox', id: 'askbp' }), gl = el('input', { type: 'checkbox', id: 'askgl' });
   const link = el('div', { id: 'link' });
+  const all = el('textarea', { rows: 2, id: 'all', 'aria-label': 'Message everyone' });
   $('#view').replaceChildren(
+    el('div', { class: 'card' }, el('h2', {}, 'Message everyone'), all, el('button', { onclick: async () => {
+      if (!all.value.trim()) return;
+      try { const r = await api('announce', { text: all.value }); all.value = ''; say(`Sent to ${r.sent}.`); refresh(); } catch { say('Not sent.'); }
+    } }, 'Send to all'), alertButton(api)),
     el('div', { class: 'board', id: 'board' }),
     el('div', { class: 'card' }, el('h2', {}, 'Add a client'), name,
       el('label', {}, bp, 'Ask for blood pressure'), el('label', {}, gl, 'Ask for fasting glucose'),
@@ -44,7 +49,7 @@ function card(c) {
   const before = Object.keys(c.days).filter(d => d < day(0) && c.days[d].weight != null).sort().pop();
   const change = t.weight != null && before ? Math.round((t.weight - c.days[before].weight) * 10) / 10 : null;
   const flags = [
-    !c.active && 'Link turned off', c.active && !c.sharing && 'Not sharing',
+    !c.active && 'Access off', c.active && !c.sharing && 'Not sharing',
     c.active && c.sharing && t.weight == null && 'No weigh-in today',
     (t.bp_sys >= 140 || t.bp_dia >= 90) && 'Blood pressure 140/90 or higher',
     t.glucose >= 100 && 'Fasting glucose 100 or higher',
@@ -60,9 +65,10 @@ function card(c) {
       num('sleep 1-5', t.sleep_quality), num('hours slept', t.sleep_hours), num('resting HR', t.resting_hr), num('steps yesterday', y.steps)),
     line('Yesterday\'s workout', y.workout), line('Overload', y.overload), line('Yesterday\'s meals', y.meals),
     el('div', { class: 'nums' }, num('workout 1-5', y.workout_quality), num('digestion 1-5', y.digestion)),
-    (c.notes.length || (c.active && c.sharing)) ? el('h3', {}, 'Messages') : null, noteList(c.notes.slice(-6), 'coach'),
+    (c.notes.length || (c.active && c.sharing)) ? el('h3', {}, 'Messages') : null, noteList(c.notes.slice(-6), 'coach', api),
     c.active && c.sharing ? writeTo(c) : null,
-    c.active && drop('Turn off link', 'Tap again to turn off', 'off'),
+    c.active && c.sharing ? talkButtons(api, { to: c.id }, () => refresh()) : null,
+    c.active ? drop('Access off', 'Tap again to turn off', 'off') : drop('Access on', 'Tap again to turn on', 'on'),
     drop('Delete', 'Tap again to delete all their data', 'delete'));
 }
 function writeTo(c) {
