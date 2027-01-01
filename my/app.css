@@ -352,6 +352,21 @@ a.card{text-decoration:none;color:inherit}
 .totals.running{position:sticky;top:env(safe-area-inset-top);z-index:3;background:var(--card)}
 
 .xans{font-size:24px;line-height:1.35}
+
+.who{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px;padding:2px 12px;border:1px solid var(--gold);border-radius:10px}
+.who b{font-size:18px}
+body.client [data-act=mine],body.client [data-act=backup],body.client label:has(#restore){display:none}
+body.client.planned [data-act=resetfood],body.client.planned [data-act=resettrain],body.client.planned [data-act=resetshop],body.client.planned [data-act=bcoach],body.client.planned [data-act=buse][data-id=coach]{display:none}
+textarea[data-c],#cnew,#cpaste{width:100%;min-height:90px}
+.jobs .card{min-height:64px}
+.jobs .card b{font-size:18px}
+.pcts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 10px;text-align:center}
+.pcts p{margin:4px 0}
+a.card.job{display:block;text-decoration:none;color:var(--ink)}
+.jobs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jobs .card{display:block;margin:0;width:100%;text-align:left;min-height:64px;padding:12px}
+.jobs .card small{display:block}
+.jobs .card i{display:none}
 .steps-bar{display:flex;gap:6px;margin:4px 0 2px}
 .steps-bar i{flex:1;height:4px;border-radius:2px;background:var(--line)}
 .steps-bar i.on{background:var(--gold)}
