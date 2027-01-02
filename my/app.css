@@ -528,3 +528,4 @@ textarea.area[data-s5]{font:16px/1.5 -apple-system,system-ui,Inter,sans-serif;co
 .slim{display:flex;gap:6px}.slim .hline{flex:1}.hm .slim button.x,.slim button.x{flex:none;width:44px;min-height:44px;padding:0;border-radius:14px;background:#15171B;color:var(--mute)}
 .slim button.hline{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 14px;border:0;border-radius:14px;background:#2A2417;color:#F4F5F7}
 @media (max-height:700px){.hm{gap:6px}.hm button.fuel{padding-top:8px;padding-bottom:8px}.fuel .ring,.fuel .ring>svg{width:100px!important;height:100px!important}.fuel .ring b{font-size:28px}.hm button.lift{min-height:66px;padding-top:6px;padding-bottom:6px}.lift b{font-size:21px}.lift i{width:40px;height:40px}.line{min-height:56px}.hm button.wk{padding:6px 0 8px}.hm .tiles button{min-height:54px;gap:2px}}
+.hm .card.offer>button,.card.offer>button{padding:0 14px;flex:none;white-space:nowrap}.card.offer>span{flex:1;min-width:0}
