@@ -1,4 +1,90 @@
 "use strict";
+// Who may open a copy. No server: a phone makes its own key, a coach seals a code to that key, and an off
+// switch is a small signed list read from a separate repository. Nothing here is secret; the codes are.
+window.ACC = (() => {
+  const EC = { name: "ECDH", namedCurve: "P-256" }, SIG = { name: "ECDSA", namedCurve: "P-256" }, HASH = { name: "ECDSA", hash: "SHA-256" };
+  const OWNER_LIST = "TheMotoinhd/coach-access", GRACE = 3 * 86400000;
+  const text = new TextEncoder(), plain = new TextDecoder();
+  const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const raw = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+  const pub = (k, alg) => crypto.subtle.importKey("raw", raw(k), alg, true, alg.name === "ECDH" ? [] : ["verify"]);
+  const hash = async s => b64(await crypto.subtle.digest("SHA-256", text.encode(s))).slice(0, 22);
+  const pack = (kind, o) => kind + "." + b64(text.encode(JSON.stringify(o)));
+  // Codes arrive by text message, often with words around them.
+  const unpack = (kind, s) => { const m = new RegExp(kind + "\\.([A-Za-z0-9_\\-]+)").exec(String(s).replace(/\s+/g, "")); if (!m) return null; try { return JSON.parse(plain.decode(raw(m[1]))); } catch (e) { return null; } };
+  async function aes(priv, theirs, use) {
+    return crypto.subtle.deriveKey({ name: "ECDH", public: await pub(theirs, EC) }, priv, { name: "AES-GCM", length: 256 }, false, [use]);
+  }
+  async function seal(to, o) {
+    const eph = await crypto.subtle.generateKey(EC, false, ["deriveKey"]), iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await aes(eph.privateKey, to, "encrypt"), text.encode(JSON.stringify(o)));
+    return b64(await crypto.subtle.exportKey("raw", eph.publicKey)) + "~" + b64(iv) + "~" + b64(ct);
+  }
+  async function unseal(priv, s) {
+    const [eph, iv, ct] = String(s).split("~");
+    return JSON.parse(plain.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: raw(iv) }, await aes(priv, eph, "decrypt"), raw(ct))));
+  }
+  // The phone's own key stays in this installed app and can't be read out of it.
+  const db = () => new Promise((ok, no) => { const r = indexedDB.open("coach-phone", 1); r.onupgradeneeded = () => r.result.createObjectStore("k"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  const idb = (d, mode, run) => new Promise((ok, no) => { const r = run(d.transaction("k", mode).objectStore("k")); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  async function phone(app, make) {
+    const d = await db(); let k = await idb(d, "readonly", s => s.get(app));
+    if (!k && make) { const pair = await crypto.subtle.generateKey(EC, false, ["deriveKey"]);
+      k = { priv: pair.privateKey, pub: b64(await crypto.subtle.exportKey("raw", pair.publicKey)) }; await idb(d, "readwrite", s => s.put(k, app)); }
+    return k;
+  }
+  // Keys a coach or the owner signs and reads with. They are kept as text so the backup can carry them.
+  async function makeKeys() {
+    const s = await crypto.subtle.generateKey(SIG, true, ["sign", "verify"]), e = await crypto.subtle.generateKey(EC, true, ["deriveKey"]);
+    const both = async p => ({ pub: b64(await crypto.subtle.exportKey("raw", p.publicKey)), priv: await crypto.subtle.exportKey("jwk", p.privateKey) });
+    return { sign: await both(s), seal: await both(e) };
+  }
+  const privSeal = k => crypto.subtle.importKey("jwk", k.seal.priv, EC, false, ["deriveKey"]);
+  async function sign(k, o) {
+    const key = await crypto.subtle.importKey("jwk", k.sign.priv, SIG, false, ["sign"]), body = JSON.stringify(o);
+    return { body, sig: b64(await crypto.subtle.sign(HASH, key, text.encode(body))) };
+  }
+  const verify = async (p, signed) => !!signed?.sig && crypto.subtle.verify(HASH, await pub(p, SIG), raw(signed.sig), text.encode(signed.body ?? ""));
+  // A list's address is "owner/repository". It is read without a key, fresh where the network allows.
+  const listUrl = repo => (window.ACC_BASE || "https://raw.githubusercontent.com/") + repo + "/main/access.json";
+  async function fetchList(repo) {
+    const r = await fetch(listUrl(repo) + "?t=" + Math.floor(Date.now() / 60000), { cache: "no-store", signal: AbortSignal.timeout(8000) });
+    if (!r.ok) throw new Error("list " + r.status);
+    return r.json();
+  }
+  const read = (k, blank) => { try { return JSON.parse(localStorage.getItem(k)) ?? blank; } catch (e) { return blank; } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const passBody = l => JSON.stringify(["pass", l.coach, l.id]);
+  // What the last look said, so a weak signal never holds the app up: "on" only while that look is recent.
+  const last = app => { const was = read("coach-" + app + "-checked", { at: 0, seen: 0 }); return !was.off && was.at && Math.max(Date.now(), was.seen) - was.at <= GRACE ? "on" : "look"; };
+  // "on", "off", or "unchecked" when it hasn't been able to look for too long.
+  // lic: { coach: id, id: phone's short name }. A clock set back doesn't buy time.
+  async function check(app, lic) {
+    const key = "coach-" + app + "-checked", was = read(key, { at: 0, seen: 0, v: 0, ov: 0, off: false });
+    const now = Math.max(Date.now(), was.seen);
+    try {
+      const owner = await fetchList(OWNER_LIST), coach = owner.coaches?.[lic.coach];
+      if (!coach || !(owner.v >= was.ov)) throw new Error("old list");
+      // A client's pass is signed by their coach, for this phone alone. A coach's phone is named in the owner's list.
+      if (lic.isCoach ? coach.p !== lic.id : !(await verify(coach.s, { body: passBody(lic), sig: lic.sig }))) { write(key, { ...was, at: now, seen: now, off: true }); return "off"; }
+      let off = owner.block?.[lic.id] === true || (lic.isCoach && coach.on === false), v = was.v;
+      if (!lic.isCoach) {
+        const signed = await fetchList(coach.repo);
+        if (!(await verify(coach.s, signed))) throw new Error("bad list");
+        const list = JSON.parse(signed.body);
+        if (list.coach !== lic.coach || !(list.v >= was.v)) throw new Error("old list");
+        v = list.v; off ||= list.c?.[lic.id] === false;
+      }
+      write(key, { at: now, seen: now, v, ov: owner.v, off });
+      return off ? "off" : "on";
+    } catch (e) {
+      write(key, { ...was, seen: now });
+      return was.off ? "off" : now - was.at > GRACE ? "unchecked" : "on";
+    }
+  }
+  return { OWNER_LIST, b64, raw, hash, pack, unpack, seal, unseal, phone, makeKeys, privSeal, sign, verify, fetchList, check, last, passBody, read, write };
+})();
+"use strict";
 // Opens the app. The code is asked once per phone; only the key made from it is kept there.
 (() => {
   // Opened inside the owner's own app to look at this version: everything it keeps goes under its own practice names.
