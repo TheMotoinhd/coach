@@ -86,6 +86,7 @@
   }
   async function unlock() {
     let raw = null; try { raw = localStorage.getItem(STORE); } catch (e) {}
+    if (window.ACC_GATE) return ACC_GATE({ app: "casey", coaching: "casey" === "coaches", main, open, keep, raw, ask });
     if (!raw) return ask();
     // A changed code asks again. The logs are stored apart and stay.
     try { await open(raw); } catch (e) { if (e.name === "OperationError") { keep(null); ask("The code changed. Enter the new one."); } else ask("Could not open. Check your signal and try again."); }

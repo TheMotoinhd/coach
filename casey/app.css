@@ -390,6 +390,7 @@ a.btn{padding:0 10px;font-size:15px;white-space:nowrap}
 .field.big{font-size:24px;font-weight:700;text-align:center}
 body.setup #tabs{display:none}
 body.setup #main{padding-bottom:40px}
+.door textarea.field{width:100%;min-height:84px;margin:8px 0}.door input.field{width:100%;margin:8px 0}.pick{overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 /* Step 3: one set of spacing, type, button and card rules, on until coach-app/look-ready makes it permanent. */
 :root{--r:12px}
 h1{margin:10px 0 12px}
