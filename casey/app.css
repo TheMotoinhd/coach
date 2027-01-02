@@ -375,6 +375,15 @@ a.card.job{display:block;text-decoration:none;color:var(--ink)}
 a.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--gold);border-radius:12px;color:var(--gold);text-decoration:none;font-weight:700}
 a.btn{padding:0 10px;font-size:15px;white-space:nowrap}
 .pay .row>*{min-height:52px;height:52px;margin:0}
+/* Before the code: how to put it on the Home Screen */
+.install{padding:0 0 110px}.install h1{margin-bottom:4px}.install .lead{font-size:20px;font-weight:700}
+.install .said{color:var(--gold);margin:0;overflow-wrap:anywhere}.install ol{list-style:none;margin:10px 0;padding:0}.install li{display:flex;gap:12px;margin:0 0 10px}.install li>b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--on);display:flex;align-items:center;justify-content:center}.install li>div{flex:1;min-width:0}.install li p{margin:3px 0 8px;font-size:18px}
+.install .pic{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1C1C1F;border-radius:16px;padding:7px 12px;font-size:16px}.install .pic svg{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.install .pic i{font-style:normal;font-size:24px;min-width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%}.install .pic .url{flex:1;background:#2C2C30;border-radius:20px;padding:9px;text-align:center;color:var(--mute);font-size:14px}
+.install .pic em{font-style:normal;font-weight:700;padding:6px 14px;border-radius:20px}.install .hit{outline:3px solid var(--gold);outline-offset:2px;color:#fff}.install .pic i.hit svg circle{fill:currentColor}
+.install button{display:block;width:100%;margin:10px 0}.install button.link{background:none;color:var(--gold);text-align:center}.install button.quiet{color:var(--mute);font-weight:400;font-size:15px}
+.point{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 6px);font-size:46px;line-height:1;color:var(--gold);font-weight:800;animation:point 1s ease-in-out infinite;pointer-events:none}.point.right{right:18px}.point.middle{left:50%;margin-left:-16px}.point.top{top:8px;bottom:auto;right:70px}
+@keyframes point{50%{transform:translateY(10px)}}@media (prefers-reduced-motion:reduce){.point{animation:none}}
 .steps-bar{display:flex;gap:6px;margin:4px 0 2px}
 .steps-bar i{flex:1;height:4px;border-radius:2px;background:var(--line)}
 .steps-bar i.on{background:var(--gold)}
