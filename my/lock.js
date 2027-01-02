@@ -1,6 +1,11 @@
 "use strict";
 // Opens the app. The code is asked once per phone; only the key made from it is kept there.
 (() => {
+  // Opened inside the owner's own app to look at this version: everything it keeps goes under its own practice names.
+  if (location.search === "?practice" && window.parent !== window) { let on = null; try { on = window.parent.PRACTICE_FOR; } catch (e) {}
+    if (on) { window.PRACTICE = on; const P = Storage.prototype;
+      for (const f of ["getItem", "setItem", "removeItem"]) { const real = P[f]; P[f] = function (k, ...v) { return real.call(this, "practice-" + k, ...v); }; }
+      const realOpen = IDBFactory.prototype.open; IDBFactory.prototype.open = function (n, ...v) { return realOpen.call(this, "practice-" + n, ...v); }; } }
   const STORE = "coach-my-key", main = document.getElementById("main");
   window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); window.coachInstall = e; });
   const bytes = hex => Uint8Array.from(hex.match(/../g), h => parseInt(h, 16));
@@ -36,7 +41,7 @@
     const ua = navigator.userAgent, ipad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), ios = ipad || /iPhone|iPod/.test(ua), android = /Android/.test(ua);
     const installed = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
     let used = false; try { used = ["key", "v1", "here", "clients"].some(k => localStorage.getItem("coach-my-" + k)); } catch (e) {}
-    if (installed || used || !(ios || android)) return go();
+    if (window.PRACTICE || installed || used || !(ios || android)) return go();
     // Messages, mail and social apps open links in their own small browser, which can't add to the Home Screen.
     const inApp = /FBAN|FBAV|Instagram|Line\/|Snapchat|GSA\/|Twitter|LinkedInApp|MicroMessenger|; wv\)/.test(ua) || (ios && !/Safari\//.test(ua)) || (ios && /CriOS|FxiOS|EdgiOS/.test(ua));
     const version = +(/Version\/(\d+)/.exec(ua)?.[1] ?? 26);
